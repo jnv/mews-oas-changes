@@ -24723,7 +24723,6 @@ components:
             type: string
             format: uuid
           description: Unique identifiers of the commands to filter by.
-      additionalProperties: false
       description: Filter commands by their unique identifiers.
       x-schema-id: CommandsGetAllFilterByCommandIdParameters
     CommandsGetAllFilterByStatesParameters:
@@ -24756,7 +24755,6 @@ components:
           description: Interval in which the commands were updated.
           nullable: true
           x-max-interval-in-months: 3
-      additionalProperties: false
       description: 'Filter commands by the unique identifiers of `Device` and states, with optional filtering by update interval.'
       x-schema-id: CommandsGetAllFilterByStatesParameters
     CommandsGetAllFilterParameters:
@@ -24793,7 +24791,6 @@ components:
             format: uuid
           description: 'Unique identifiers of the Enterprises. If not specified, the operation returns data for all enterprises within scope of the Access Token.'
           nullable: true
-      additionalProperties: false
       x-schema-id: CommandsGetAllFilterParameters
     Companionship:
       title: Companionship
@@ -29852,7 +29849,6 @@ components:
       x-schema-id: DeviceCommandCreator
     DeviceCommandData:
       type: object
-      additionalProperties: false
     DeviceCommandFilterParameters:
       title: DeviceCommandFilterParameters
       required:
@@ -31369,7 +31365,6 @@ components:
             - $ref: '#/components/schemas/BillFiscalMachinePayloadData'
           description: Fiscal machine payload data; currently only `ItalianFiscalMachinePayloadData` is supported.
           nullable: true
-      additionalProperties: false
       x-schema-id: FiscalMachineCommandData
     FiscalMachineCommandDataV20250623:
       title: Fiscal machine command data (ver. 2025-06-23)
@@ -32613,7 +32608,6 @@ components:
           type: string
           description: Confirmation number of the reservation in Mews.
           nullable: true
-      additionalProperties: false
       x-schema-id: KeyCutterCommandData
     KeyCutterCommandParameters:
       title: KeyCutterCommandParameters
@@ -37890,7 +37884,6 @@ components:
           description: Unique identifier of the reservation whose companions should be processed.
           format: uuid
           nullable: true
-      additionalProperties: false
       x-schema-id: PassportScannerCommandData
     PaxCount:
       title: Pax count
@@ -39836,7 +39829,6 @@ components:
           allOf:
             - $ref: '#/components/schemas/PaymentTerminalCommandAccountData'
           description: Account data for the payment terminal command.
-      additionalProperties: false
       x-schema-id: PaymentTerminalCommandData
     PaymentTerminalCommandParameters:
       title: PaymentTerminalCommandParameters
@@ -40410,7 +40402,6 @@ components:
           minLength: 1
           type: string
           description: Name of the printer port.
-      additionalProperties: false
       x-schema-id: PrinterCommandData
     PrinterCommandParameters:
       title: PrinterCommandParameters
