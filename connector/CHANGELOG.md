@@ -1,3 +1,27 @@
+# 2026-12-04
+
+
+## POST /api/connector/v1/configuration/get
+-  added the required property 'Service/allOf[subschema #1: Service]/Data/Value/oneOf[subschema #1: Bookable service data]/DependentRateCalculation' to the response with the '200' status
+
+
+## POST /api/connector/v1/orderItems/getAll
+-  added the optional property 'OrderItems/items/SplitOrderItemId' to the response with the '200' status
+
+
+## POST /api/connector/v1/reservations/getAll
+-  added the required property 'Services/items/Data/Value/oneOf[subschema #1: Bookable service data]/DependentRateCalculation' to the response with the '200' status
+
+
+## POST /api/connector/v1/reservations/update
+-  added the required property 'Services/items/Data/Value/oneOf[subschema #1: Bookable service data]/DependentRateCalculation' to the response with the '200' status
+
+
+## POST /api/connector/v1/services/getAll
+-  added the required property 'Services/items/Data/Value/oneOf[subschema #1: Bookable service data]/DependentRateCalculation' to the response with the '200' status
+
+
+
 # 2026-11-18
 
 

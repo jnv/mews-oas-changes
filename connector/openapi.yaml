@@ -23169,6 +23169,7 @@ components:
     BookableServiceData:
       title: Bookable service data
       required:
+        - DependentRateCalculation
         - EndOffset
         - OccupancyEndOffset
         - OccupancyStartOffset
@@ -23221,6 +23222,18 @@ components:
             - ''
             - ''
             - ''
+        DependentRateCalculation:
+          title: Dependent rate calculation
+          allOf:
+            - $ref: '#/components/schemas/DependentRateCalculationEnum'
+          description: "Dependent rate calculation setting of the service: whether dependent rate adjustments apply to the total price or only to the standard occupancy price.\n\nTotalStayPrice (The dependent rate adjustment applies to the total price of the reservation, including all guests.)\n\nStandardOccupancyOnly (The dependent rate adjustment applies to the standard occupancy price only, and extra guests are priced with the occupancy adjustments of the base rate.)"
+          x-enumNames:
+            - TotalStayPrice
+            - StandardOccupancyOnly
+          x-enumDescriptions:
+            - 'The dependent rate adjustment applies to the total price of the reservation, including all guests.'
+            - 'The dependent rate adjustment applies to the standard occupancy price only, and extra guests are priced with the occupancy adjustments of the base rate.'
+          x-extensible: true
       additionalProperties: false
       x-schema-id: BookableServiceData
     BooleanNullableUpdateValue:
@@ -29622,6 +29635,20 @@ components:
           nullable: true
       additionalProperties: false
       x-schema-id: DepartmentResult
+    DependentRateCalculationEnum:
+      title: Dependent rate calculation
+      enum:
+        - TotalStayPrice
+        - StandardOccupancyOnly
+      type: string
+      description: "\n\nTotalStayPrice (The dependent rate adjustment applies to the total price of the reservation, including all guests.)\n\nStandardOccupancyOnly (The dependent rate adjustment applies to the standard occupancy price only, and extra guests are priced with the occupancy adjustments of the base rate.)"
+      x-enumNames:
+        - TotalStayPrice
+        - StandardOccupancyOnly
+      x-enumDescriptions:
+        - 'The dependent rate adjustment applies to the total price of the reservation, including all guests.'
+        - 'The dependent rate adjustment applies to the standard occupancy price only, and extra guests are priced with the occupancy adjustments of the base rate.'
+      x-extensible: true
     DependentRatePricingData:
       title: Dependent rate pricing
       required:
@@ -36771,6 +36798,11 @@ components:
           allOf:
             - $ref: '#/components/schemas/OrderItemData'
           description: Additional order item data.
+          nullable: true
+        SplitOrderItemId:
+          type: string
+          description: 'Unique identifier of the [Order item](https://docs.mews.com/connector-api/operations/orderitems#order-item) that was split into this order item. `null` if this order item is not a split portion. The original order item is canceled. Use its `UnitCount` as the quantity, because the `UnitCount` values of the portions do not always add up to it.'
+          format: uuid
           nullable: true
         TaxExemptionReason:
           allOf:
