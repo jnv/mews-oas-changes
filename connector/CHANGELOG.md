@@ -1,3 +1,11 @@
+# 2026-12-08
+
+
+## POST /api/connector/v1/availabilityBlocks/getRevenue
+-  endpoint added
+
+
+
 # 2026-12-04
 
 
