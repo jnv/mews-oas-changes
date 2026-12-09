@@ -1,3 +1,11 @@
+# 2026-12-09
+
+
+## POST /api/connector/v1/proformas/getAll
+-  endpoint added
+
+
+
 # 2026-12-08
 
 
