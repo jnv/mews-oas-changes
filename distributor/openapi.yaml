@@ -1678,11 +1678,13 @@ components:
           additionalProperties:
             type: string
           nullable: true
+          deprecated: true
         PrivacyPolicyUrl:
           type: object
           additionalProperties:
             type: string
           nullable: true
+          deprecated: true
         DefaultLanguageCode:
           maxLength: 3
           minLength: 1
