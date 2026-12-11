@@ -37442,11 +37442,15 @@ components:
       title: Order item options
       required:
         - CanceledWithReservation
+        - IncludedInRatePrice
       type: object
       properties:
         CanceledWithReservation:
           type: boolean
           description: Order item was canceled with reservation cancellation.
+        IncludedInRatePrice:
+          type: boolean
+          description: 'Order item was booked as included in the rate price by a rule action, so its price is part of the price of the rate.'
       additionalProperties: false
       description: Options of the order item.
       x-schema-id: OrderItemOptions
@@ -48916,6 +48920,7 @@ components:
       title: Rule action product data
       required:
         - ActionType
+        - IsIncludedInRatePrice
         - ProductId
       type: object
       properties:
@@ -48925,6 +48930,9 @@ components:
           type: string
           description: Unique identifier of product.
           format: uuid
+        IsIncludedInRatePrice:
+          type: boolean
+          description: 'Whether the rate price of new bookings that this rule action applies to includes the product, so the product is not charged on top of it. The value uses the current settings of the enterprise and the product. It can change while the `UpdatedUtc` of the `Rule` stays the same, for example when the rule action or the product is edited.'
       additionalProperties: false
       x-schema-id: RuleActionProductData
     RuleActionType:

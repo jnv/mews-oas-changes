@@ -1,3 +1,15 @@
+# 2026-12-11
+
+
+## POST /api/connector/v1/orderItems/getAll
+-  added the required property 'OrderItems/items/Options/allOf[subschema #1: Order item options]/IncludedInRatePrice' to the response with the '200' status
+
+
+## POST /api/connector/v1/rules/getAll
+-  added the required property 'RuleActions/items/Data/Value/oneOf[subschema #1: Rule action product data]/IsIncludedInRatePrice' to the response with the '200' status
+
+
+
 # 2026-12-09
 
 
