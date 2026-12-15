@@ -2393,7 +2393,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BillsUpdateResult'
-              example: {"Bills":[{"Id":"ea087d64-3901-4eee-b0b7-9fce4c58a005","Name":"Accommodation Charges","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"c6f5c82d-621a-4c8a-903b-1b0a9a23b71f","AccountType":"Company","CustomerId":null,"CompanyId":null,"AssociatedAccountIds":["fadd5bb6-b428-45d5-94f8-fd0d89fece6d"],"CounterId":null,"State":"Closed","Type":"Invoice","Number":"29","VariableSymbol":null,"CreatedUtc":"2017-01-31T10:48:06Z","IssuedUtc":"2017-01-31T10:58:06Z","TaxedUtc":null,"PaidUtc":null,"DueUtc":null,"LastReminderDateUtc":null,"UpdatedUtc":"2017-01-31T10:58:06Z","PurchaseOrderNumber":"XX-123","Notes":"","Options":{"DisplayCustomer":true,"DisplayTaxation":true,"TrackReceivable":true,"DisplayCid":false,"Rebated":false},"Revenue":[],"Payments":[],"OrderItems":[],"PaymentItems":[],"AssigneeData":null,"OwnerData":{"Discriminator":"BillCompanyData","Value":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}},"CompanyDetails":null,"AssociatedAccountData":[{"Discriminator":"BillCompanyData","BillCustomerData":null,"BillCompanyData":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}}],"EnterpriseData":{"AdditionalTaxIdentifier":"XY00112233445","CompanyName":"The Sample Hotel Group AS","BankAccount":"CZ3808000000000012345678","BankName":"CESKA SPORITELNA A.S.","Iban":"CZ6508000000192000145399","Bic":"GIBACZPX"},"CorrectionState":"Bill","CorrectionType":null,"CorrectedBillId":null}]}
+              example: {"Bills":[{"Id":"ea087d64-3901-4eee-b0b7-9fce4c58a005","Name":"Accommodation Charges","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"c6f5c82d-621a-4c8a-903b-1b0a9a23b71f","AccountType":"Company","CustomerId":null,"CompanyId":null,"AssociatedAccountIds":["fadd5bb6-b428-45d5-94f8-fd0d89fece6d"],"CounterId":null,"State":"Closed","Type":"Invoice","Number":"29","VariableSymbol":null,"CreatedUtc":"2017-01-31T10:48:06Z","IssuedUtc":"2017-01-31T10:58:06Z","TaxedUtc":null,"PaidUtc":null,"DueUtc":null,"LastReminderDateUtc":null,"UpdatedUtc":"2017-01-31T10:58:06Z","PurchaseOrderNumber":"XX-123","Notes":"","FiscalInformation":{"Discriminator":"GermanXRechnung","Type":"B2B"},"Options":{"DisplayCustomer":true,"DisplayTaxation":true,"TrackReceivable":true,"DisplayCid":false,"Rebated":false},"Revenue":[],"Payments":[],"OrderItems":[],"PaymentItems":[],"AssigneeData":null,"OwnerData":{"Discriminator":"BillCompanyData","Value":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}},"CompanyDetails":null,"AssociatedAccountData":[{"Discriminator":"BillCompanyData","BillCustomerData":null,"BillCompanyData":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}}],"EnterpriseData":{"AdditionalTaxIdentifier":"XY00112233445","CompanyName":"The Sample Hotel Group AS","BankAccount":"CZ3808000000000012345678","BankName":"CESKA SPORITELNA A.S.","Iban":"CZ6508000000192000145399","Bic":"GIBACZPX"},"CorrectionState":"Bill","CorrectionType":null,"CorrectedBillId":null}]}
         '400':
           description: 'Error caused by the client app, e.g. in case of malformed request or invalid identifier of a resource. In most cases, such an error signifies a bug in the client app (consumer of the API).'
           content:
@@ -2457,7 +2457,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BillsResult'
-              example: {"Bills":[{"Id":"ea087d64-3901-4eee-b0b7-9fce4c58a005","Name":"Accommodation Charges","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"c6f5c82d-621a-4c8a-903b-1b0a9a23b71f","AccountType":"Company","CustomerId":null,"CompanyId":null,"AssociatedAccountIds":["fadd5bb6-b428-45d5-94f8-fd0d89fece6d"],"CounterId":null,"State":"Closed","Type":"Invoice","Number":"29","VariableSymbol":null,"CreatedUtc":"2017-01-31T10:48:06Z","IssuedUtc":"2017-01-31T10:58:06Z","TaxedUtc":null,"PaidUtc":null,"DueUtc":null,"LastReminderDateUtc":null,"UpdatedUtc":"2017-01-31T10:58:06Z","PurchaseOrderNumber":"XX-123","Notes":"","Options":{"DisplayCustomer":true,"DisplayTaxation":true,"TrackReceivable":true,"DisplayCid":false,"Rebated":false},"Revenue":[],"Payments":[],"OrderItems":[],"PaymentItems":[],"AssigneeData":null,"OwnerData":{"Discriminator":"BillCompanyData","Value":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}},"CompanyDetails":null,"AssociatedAccountData":[{"Discriminator":"BillCompanyData","BillCustomerData":null,"BillCompanyData":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}}],"EnterpriseData":{"AdditionalTaxIdentifier":"XY00112233445","CompanyName":"The Sample Hotel Group AS","BankAccount":"CZ3808000000000012345678","BankName":"CESKA SPORITELNA A.S.","Iban":"CZ6508000000192000145399","Bic":"GIBACZPX"},"CorrectionState":"Bill","CorrectionType":null,"CorrectedBillId":null}],"Cursor":"ea087d64-3901-4eee-b0b7-9fce4c58a005"}
+              example: {"Bills":[{"Id":"ea087d64-3901-4eee-b0b7-9fce4c58a005","Name":"Accommodation Charges","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"c6f5c82d-621a-4c8a-903b-1b0a9a23b71f","AccountType":"Company","CustomerId":null,"CompanyId":null,"AssociatedAccountIds":["fadd5bb6-b428-45d5-94f8-fd0d89fece6d"],"CounterId":null,"State":"Closed","Type":"Invoice","Number":"29","VariableSymbol":null,"CreatedUtc":"2017-01-31T10:48:06Z","IssuedUtc":"2017-01-31T10:58:06Z","TaxedUtc":null,"PaidUtc":null,"DueUtc":null,"LastReminderDateUtc":null,"UpdatedUtc":"2017-01-31T10:58:06Z","PurchaseOrderNumber":"XX-123","Notes":"","FiscalInformation":{"Discriminator":"GermanXRechnung","Type":"B2B"},"Options":{"DisplayCustomer":true,"DisplayTaxation":true,"TrackReceivable":true,"DisplayCid":false,"Rebated":false},"Revenue":[],"Payments":[],"OrderItems":[],"PaymentItems":[],"AssigneeData":null,"OwnerData":{"Discriminator":"BillCompanyData","Value":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}},"CompanyDetails":null,"AssociatedAccountData":[{"Discriminator":"BillCompanyData","BillCustomerData":null,"BillCompanyData":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}}],"EnterpriseData":{"AdditionalTaxIdentifier":"XY00112233445","CompanyName":"The Sample Hotel Group AS","BankAccount":"CZ3808000000000012345678","BankName":"CESKA SPORITELNA A.S.","Iban":"CZ6508000000192000145399","Bic":"GIBACZPX"},"CorrectionState":"Bill","CorrectionType":null,"CorrectedBillId":null}],"Cursor":"ea087d64-3901-4eee-b0b7-9fce4c58a005"}
         '400':
           description: 'Error caused by the client app, e.g. in case of malformed request or invalid identifier of a resource. In most cases, such an error signifies a bug in the client app (consumer of the API).'
           content:
@@ -2836,7 +2836,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BillReissueResult'
-              example: {"CreditNote":{"Id":"6b3d5a2f-1c48-4f0e-9a7d-b1e2c3d4f5a6","Name":"Accommodation Charges","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"c6f5c82d-621a-4c8a-903b-1b0a9a23b71f","AccountType":"Company","CustomerId":null,"CompanyId":null,"AssociatedAccountIds":["fadd5bb6-b428-45d5-94f8-fd0d89fece6d"],"CounterId":null,"State":"Closed","Type":"Invoice","Number":"CN-4","VariableSymbol":null,"CreatedUtc":"2017-02-03T09:12:44Z","IssuedUtc":"2017-02-03T09:12:44Z","TaxedUtc":null,"PaidUtc":null,"DueUtc":null,"LastReminderDateUtc":null,"UpdatedUtc":"2017-02-03T09:12:44Z","PurchaseOrderNumber":null,"Notes":null,"Options":null,"Revenue":[],"Payments":[],"OrderItems":[],"PaymentItems":[],"AssigneeData":null,"OwnerData":{"Discriminator":"BillCompanyData","Value":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}},"CompanyDetails":null,"AssociatedAccountData":[{"Discriminator":"BillCustomerData","BillCustomerData":{"Id":"fadd5bb6-b428-45d5-94f8-fd0d89fece6d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":null,"BillingCode":null,"LastName":"Doe","FirstName":"John","SecondLastName":null,"TitlePrefix":null,"TaxIdentifier":"CZ7801011234"},"BillCompanyData":null}],"EnterpriseData":{"AdditionalTaxIdentifier":"XY00112233445","CompanyName":"The Sample Hotel Group AS","BankAccount":"CZ3808000000000012345678","BankName":"CESKA SPORITELNA A.S.","Iban":"CZ6508000000192000145399","Bic":"GIBACZPX"},"CorrectionState":"Bill","CorrectionType":"CreditNote","CorrectedBillId":"ea087d64-3901-4eee-b0b7-9fce4c58a005"},"Bill":{"Id":"1f2e3d4c-5b6a-4798-8c9d-0e1f2a3b4c5d","Name":"Accommodation Charges","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"c6f5c82d-621a-4c8a-903b-1b0a9a23b71f","AccountType":"Company","CustomerId":null,"CompanyId":null,"AssociatedAccountIds":["fadd5bb6-b428-45d5-94f8-fd0d89fece6d"],"CounterId":null,"State":"Open","Type":"Receipt","Number":null,"VariableSymbol":null,"CreatedUtc":"2017-02-03T09:12:44Z","IssuedUtc":null,"TaxedUtc":null,"PaidUtc":null,"DueUtc":null,"LastReminderDateUtc":null,"UpdatedUtc":"2017-02-03T09:12:44Z","PurchaseOrderNumber":null,"Notes":null,"Options":null,"Revenue":[],"Payments":[],"OrderItems":[],"PaymentItems":[],"AssigneeData":null,"OwnerData":null,"CompanyDetails":null,"AssociatedAccountData":null,"EnterpriseData":null,"CorrectionState":"Bill","CorrectionType":"Reinstatement","CorrectedBillId":"6b3d5a2f-1c48-4f0e-9a7d-b1e2c3d4f5a6"}}
+              example: {"CreditNote":{"Id":"6b3d5a2f-1c48-4f0e-9a7d-b1e2c3d4f5a6","Name":"Accommodation Charges","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"c6f5c82d-621a-4c8a-903b-1b0a9a23b71f","AccountType":"Company","CustomerId":null,"CompanyId":null,"AssociatedAccountIds":["fadd5bb6-b428-45d5-94f8-fd0d89fece6d"],"CounterId":null,"State":"Closed","Type":"Invoice","Number":"CN-4","VariableSymbol":null,"CreatedUtc":"2017-02-03T09:12:44Z","IssuedUtc":"2017-02-03T09:12:44Z","TaxedUtc":null,"PaidUtc":null,"DueUtc":null,"LastReminderDateUtc":null,"UpdatedUtc":"2017-02-03T09:12:44Z","PurchaseOrderNumber":null,"Notes":null,"FiscalInformation":null,"Options":null,"Revenue":[],"Payments":[],"OrderItems":[],"PaymentItems":[],"AssigneeData":null,"OwnerData":{"Discriminator":"BillCompanyData","Value":{"Id":"26afba60-06c3-455b-92db-0e3983be0b1d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":{"TaxIdentifier":"CZ24227781","CityOfRegistration":"Prague"},"BillingCode":"Billing code value","Name":"Acme, Inc.","FiscalIdentifier":"Fiscal identifier","AdditionalTaxIdentifier":"Additional tax identifier","DUNS":"150483782","Telephone":"+420123456789","TaxIdentifier":"CZ24227781","InvoicingEmail":"billing@acme.example","Department":"Billing"}},"CompanyDetails":null,"AssociatedAccountData":[{"Discriminator":"BillCustomerData","BillCustomerData":{"Id":"fadd5bb6-b428-45d5-94f8-fd0d89fece6d","Address":{"Line1":"I.P. Pavlova 5","Line2":null,"City":"Prague","PostalCode":"12000","SubdivisionCode":"CZ-PR","CountryCode":"CZ"},"LegalIdentifiers":null,"BillingCode":null,"LastName":"Doe","FirstName":"John","SecondLastName":null,"TitlePrefix":null,"TaxIdentifier":"CZ7801011234"},"BillCompanyData":null}],"EnterpriseData":{"AdditionalTaxIdentifier":"XY00112233445","CompanyName":"The Sample Hotel Group AS","BankAccount":"CZ3808000000000012345678","BankName":"CESKA SPORITELNA A.S.","Iban":"CZ6508000000192000145399","Bic":"GIBACZPX"},"CorrectionState":"Bill","CorrectionType":"CreditNote","CorrectedBillId":"ea087d64-3901-4eee-b0b7-9fce4c58a005"},"Bill":{"Id":"1f2e3d4c-5b6a-4798-8c9d-0e1f2a3b4c5d","Name":"Accommodation Charges","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"c6f5c82d-621a-4c8a-903b-1b0a9a23b71f","AccountType":"Company","CustomerId":null,"CompanyId":null,"AssociatedAccountIds":["fadd5bb6-b428-45d5-94f8-fd0d89fece6d"],"CounterId":null,"State":"Open","Type":"Receipt","Number":null,"VariableSymbol":null,"CreatedUtc":"2017-02-03T09:12:44Z","IssuedUtc":null,"TaxedUtc":null,"PaidUtc":null,"DueUtc":null,"LastReminderDateUtc":null,"UpdatedUtc":"2017-02-03T09:12:44Z","PurchaseOrderNumber":null,"Notes":null,"FiscalInformation":null,"Options":null,"Revenue":[],"Payments":[],"OrderItems":[],"PaymentItems":[],"AssigneeData":null,"OwnerData":null,"CompanyDetails":null,"AssociatedAccountData":null,"EnterpriseData":null,"CorrectionState":"Bill","CorrectionType":"Reinstatement","CorrectedBillId":"6b3d5a2f-1c48-4f0e-9a7d-b1e2c3d4f5a6"}}
         '400':
           description: 'Error caused by the client app, e.g. in case of malformed request or invalid identifier of a resource. In most cases, such an error signifies a bug in the client app (consumer of the API).'
           content:
@@ -3596,7 +3596,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/FiscalMachineCommandDataV20250623Result'
-              example: {"Commands":[{"Id":"aa20961f-6d9e-4b35-ad25-071213530aec","State":"Processing","CreatedUtc":"2025-01-15T14:30:00Z","Creator":{"Discriminator":"Enterprise","EnterpriseProfile":{"ProfileId":"3cd637ef-4728-47f9-8fb1-afb900c9cdcf"}},"FiscalMachineId":"FM-001","ApiUrl":"https://fiscal-machine.example.com/api","FiscalMachineData":"{\"printerPort\": \"COM1\", \"baudRate\": 9600}","TaxIdentifier":"12345678901","Device":{"Id":"d117866d-78de-4459-9077-42d7ea0120e3","Type":"FiscalMachine","Name":"Fiscal Printer FP-001","Identifier":null},"Bill":{"Id":"ea087d64-3901-4eee-b0b7-9fce4c58a005","Name":"Hotel Invoice #1001","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"fadd5bb6-b428-45d5-94f8-fd0d89fece6d","AccountType":"Customer","AssociatedAccountIds":null,"CounterId":null,"State":"Closed","Type":"Invoice","Number":"1001","VariableSymbol":"VS001","CreatedUtc":"2025-01-15T10:00:00Z","UpdatedUtc":"2025-01-15T14:25:00Z","IssuedUtc":"2025-01-15T14:25:00Z","TaxedUtc":"2025-01-15T14:25:00Z","PaidUtc":null,"DueUtc":"2025-01-29T23:59:59Z","LastReminderDateUtc":null,"PurchaseOrderNumber":"PO-2025-001","Notes":"Hotel accommodation services","Options":null,"Owner":null,"AssociatedAccountsData":null,"EnterpriseData":null,"CorrectionState":"Bill","CorrectionType":null,"CorrectedBillId":null},"CommandData":{"Discriminator":"ItalianFiscalMachineData","ItalianFiscalMachineData":{"IsRefund":false,"RebatedReceiptNumber":null,"RebatedReceiptSequence":null,"RebatedReceiptDateTimeUtc":null,"PrinterSerialNumber":"FP001-123456"},"ItalianFiscalMachinePayload":null}},{"Id":"f2e8c456-1234-4567-89ab-cdef01234567","State":"Processed","CreatedUtc":"2025-01-15T13:15:00Z","Creator":{"Discriminator":"Enterprise","EnterpriseProfile":{"ProfileId":"3cd637ef-4728-47f9-8fb1-afb900c9cdcf"}},"FiscalMachineId":"FM-002","ApiUrl":"https://fiscal-machine-2.example.com/api","FiscalMachineData":"{\"printerPort\": \"USB001\", \"certificatePath\": \"/etc/fiscal/cert.p12\"}","TaxIdentifier":"98765432109","Device":{"Id":"7dafffff-a727-4917-a203-bd53995f21bf","Type":"FiscalMachine","Name":"Fiscal Printer FP-002","Identifier":null},"Bill":{"Id":"12345678-1234-1234-1234-123456789012","Name":"Restaurant Bill #2001","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"fadd5bb6-b428-45d5-94f8-fd0d89fece6d","AccountType":"Customer","AssociatedAccountIds":null,"CounterId":null,"State":"Closed","Type":"Receipt","Number":"2001","VariableSymbol":"VS002","CreatedUtc":"2025-01-15T12:30:00Z","UpdatedUtc":"2025-01-15T13:10:00Z","IssuedUtc":"2025-01-15T13:10:00Z","TaxedUtc":"2025-01-15T13:10:00Z","PaidUtc":"2025-01-15T13:10:00Z","DueUtc":null,"LastReminderDateUtc":null,"PurchaseOrderNumber":null,"Notes":"Restaurant services - Table 15","Options":null,"Owner":null,"AssociatedAccountsData":null,"EnterpriseData":null,"CorrectionState":"Bill","CorrectionType":null,"CorrectedBillId":null},"CommandData":{"Discriminator":"ItalianFiscalMachinePayload","ItalianFiscalMachineData":null,"ItalianFiscalMachinePayload":{"Payload":"PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGZ2cF9kb2M+CiAgPGhlYWRlcj4KICAgIDx0aW1lc3RhbXA+MjAyNS0wMS0xNVQxMzoxMDowMFo8L3RpbWVzdGFtcD4KICA8L2hlYWRlcj4KICA8Ym9keT4KICAgIDxyZWNlaXB0X2RhdGE+U2FtcGxlIGZpc2NhbCByZWNlaXB0IGRhdGE8L3JlY2VpcHRfZGF0YT4KICA8L2JvZHk+CjwvZnZwX2RvYz4="}}}],"Cursor":"f2e8c456-1234-4567-89ab-cdef01234567"}
+              example: {"Commands":[{"Id":"aa20961f-6d9e-4b35-ad25-071213530aec","State":"Processing","CreatedUtc":"2025-01-15T14:30:00Z","Creator":{"Discriminator":"Enterprise","EnterpriseProfile":{"ProfileId":"3cd637ef-4728-47f9-8fb1-afb900c9cdcf"}},"FiscalMachineId":"FM-001","ApiUrl":"https://fiscal-machine.example.com/api","FiscalMachineData":"{\"printerPort\": \"COM1\", \"baudRate\": 9600}","TaxIdentifier":"12345678901","Device":{"Id":"d117866d-78de-4459-9077-42d7ea0120e3","Type":"FiscalMachine","Name":"Fiscal Printer FP-001","Identifier":null},"Bill":{"Id":"ea087d64-3901-4eee-b0b7-9fce4c58a005","Name":"Hotel Invoice #1001","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"fadd5bb6-b428-45d5-94f8-fd0d89fece6d","AccountType":"Customer","AssociatedAccountIds":null,"CounterId":null,"State":"Closed","Type":"Invoice","Number":"1001","VariableSymbol":"VS001","CreatedUtc":"2025-01-15T10:00:00Z","UpdatedUtc":"2025-01-15T14:25:00Z","IssuedUtc":"2025-01-15T14:25:00Z","TaxedUtc":"2025-01-15T14:25:00Z","PaidUtc":null,"DueUtc":"2025-01-29T23:59:59Z","LastReminderDateUtc":null,"PurchaseOrderNumber":"PO-2025-001","Notes":"Hotel accommodation services","FiscalInformation":null,"Options":null,"Owner":null,"AssociatedAccountsData":null,"EnterpriseData":null,"CorrectionState":"Bill","CorrectionType":null,"CorrectedBillId":null},"CommandData":{"Discriminator":"ItalianFiscalMachineData","ItalianFiscalMachineData":{"IsRefund":false,"RebatedReceiptNumber":null,"RebatedReceiptSequence":null,"RebatedReceiptDateTimeUtc":null,"PrinterSerialNumber":"FP001-123456"},"ItalianFiscalMachinePayload":null}},{"Id":"f2e8c456-1234-4567-89ab-cdef01234567","State":"Processed","CreatedUtc":"2025-01-15T13:15:00Z","Creator":{"Discriminator":"Enterprise","EnterpriseProfile":{"ProfileId":"3cd637ef-4728-47f9-8fb1-afb900c9cdcf"}},"FiscalMachineId":"FM-002","ApiUrl":"https://fiscal-machine-2.example.com/api","FiscalMachineData":"{\"printerPort\": \"USB001\", \"certificatePath\": \"/etc/fiscal/cert.p12\"}","TaxIdentifier":"98765432109","Device":{"Id":"7dafffff-a727-4917-a203-bd53995f21bf","Type":"FiscalMachine","Name":"Fiscal Printer FP-002","Identifier":null},"Bill":{"Id":"12345678-1234-1234-1234-123456789012","Name":"Restaurant Bill #2001","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","AccountId":"fadd5bb6-b428-45d5-94f8-fd0d89fece6d","AccountType":"Customer","AssociatedAccountIds":null,"CounterId":null,"State":"Closed","Type":"Receipt","Number":"2001","VariableSymbol":"VS002","CreatedUtc":"2025-01-15T12:30:00Z","UpdatedUtc":"2025-01-15T13:10:00Z","IssuedUtc":"2025-01-15T13:10:00Z","TaxedUtc":"2025-01-15T13:10:00Z","PaidUtc":"2025-01-15T13:10:00Z","DueUtc":null,"LastReminderDateUtc":null,"PurchaseOrderNumber":null,"Notes":"Restaurant services - Table 15","FiscalInformation":null,"Options":null,"Owner":null,"AssociatedAccountsData":null,"EnterpriseData":null,"CorrectionState":"Bill","CorrectionType":null,"CorrectedBillId":null},"CommandData":{"Discriminator":"ItalianFiscalMachinePayload","ItalianFiscalMachineData":null,"ItalianFiscalMachinePayload":{"Payload":"PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGZ2cF9kb2M+CiAgPGhlYWRlcj4KICAgIDx0aW1lc3RhbXA+MjAyNS0wMS0xNVQxMzoxMDowMFo8L3RpbWVzdGFtcD4KICA8L2hlYWRlcj4KICA8Ym9keT4KICAgIDxyZWNlaXB0X2RhdGE+U2FtcGxlIGZpc2NhbCByZWNlaXB0IGRhdGE8L3JlY2VpcHRfZGF0YT4KICA8L2JvZHk+CjwvZnZwX2RvYz4="}}}],"Cursor":"f2e8c456-1234-4567-89ab-cdef01234567"}
         '400':
           description: 'Error caused by the client app, e.g. in case of malformed request or invalid identifier of a resource. In most cases, such an error signifies a bug in the client app (consumer of the API).'
           content:
@@ -10442,7 +10442,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PayoutFilterParameters'
-            example: {"ClientToken":"E0D439EE522F44368DC78E1BFB03710C-D24FB11DBE31D4621C4817E028D9E1D","AccessToken":"C66EF7B239D24632943D115EDE9CB810-EA00F8FD8294692C940F6B5A8F9453D","Client":"Sample Client 1.0.0","PayoutDateUtc":{"StartUtc":"2023-08-01T00:00:00Z","EndUtc":"2023-08-31T00:00:00Z"},"EnterpriseIds":["3fa85f64-5717-4562-b3fc-2c963f66afa6","4d0201db-36f5-428b-8d11-4f0a65e960cc"],"Limitation":{"Count":100}}
+            example: {"ClientToken":"E0D439EE522F44368DC78E1BFB03710C-D24FB11DBE31D4621C4817E028D9E1D","AccessToken":"C66EF7B239D24632943D115EDE9CB810-EA00F8FD8294692C940F6B5A8F9453D","Client":"Sample Client 1.0.0","PayoutDateUtc":{"StartUtc":"2023-08-01T00:00:00Z","EndUtc":"2023-08-31T00:00:00Z"},"States":["Paid"],"EnterpriseIds":["3fa85f64-5717-4562-b3fc-2c963f66afa6","4d0201db-36f5-428b-8d11-4f0a65e960cc"],"Limitation":{"Count":100}}
       responses:
         '200':
           description: OK
@@ -21219,6 +21219,12 @@ components:
           type: string
           description: Additional notes.
           nullable: true
+        FiscalInformation:
+          title: Bill fiscal information
+          oneOf:
+            - $ref: '#/components/schemas/BillGermanXRechnungFiscalInformation'
+          description: 'Fiscal information of the bill, or `null` if the bill has none.'
+          nullable: true
         Options:
           title: Bill options
           allOf:
@@ -21872,6 +21878,33 @@ components:
           nullable: true
       additionalProperties: false
       x-schema-id: BillFilterParameters
+    BillFiscalInformation:
+      title: Bill fiscal information
+      required:
+        - Discriminator
+      type: object
+      properties:
+        Discriminator:
+          title: Bill fiscal information discriminator
+          allOf:
+            - $ref: '#/components/schemas/BillFiscalInformationDiscriminatorEnum'
+          description: "Determines the type of the fiscal information and the properties it contains.\n\nGermanXRechnung (The fiscal information is a `Bill German XRechnung fiscal information`.)"
+          readOnly: true
+          x-enumNames:
+            - GermanXRechnung
+          x-enumDescriptions:
+            - The fiscal information is a `Bill German XRechnung fiscal information`.
+      x-schema-id: BillFiscalInformation
+    BillFiscalInformationDiscriminatorEnum:
+      title: Bill fiscal information discriminator
+      enum:
+        - GermanXRechnung
+      type: string
+      description: "\n\nGermanXRechnung (The fiscal information is a `Bill German XRechnung fiscal information`.)"
+      x-enumNames:
+        - GermanXRechnung
+      x-enumDescriptions:
+        - The fiscal information is a `Bill German XRechnung fiscal information`.
     BillFiscalMachineData:
       title: Fiscal machine data
       required:
@@ -21927,6 +21960,50 @@ components:
           description: Base64-encoded data of the file to be printed.
       additionalProperties: false
       x-schema-id: BillFiscalMachinePayloadData
+    BillGermanXRechnungFiscalInformation:
+      title: Bill German XRechnung fiscal information
+      required:
+        - Type
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/BillFiscalInformation'
+      properties:
+        Discriminator:
+          title: Bill fiscal information discriminator
+          allOf:
+            - $ref: '#/components/schemas/BillFiscalInformationDiscriminatorEnum'
+          description: "Determines the type of the fiscal information and the properties it contains.\n\nGermanXRechnung (The fiscal information is a `Bill German XRechnung fiscal information`.)"
+          readOnly: true
+          x-enumNames:
+            - GermanXRechnung
+          x-enumDescriptions:
+            - The fiscal information is a `Bill German XRechnung fiscal information`.
+        Type:
+          title: Bill German XRechnung type
+          allOf:
+            - $ref: '#/components/schemas/BillGermanXRechnungTypeEnum'
+          description: "Type of the XRechnung, given by the buyer.\n\nB2B (The buyer is a business.)\n\nB2G (The buyer is a government entity.)"
+          x-enumNames:
+            - B2B
+            - B2G
+          x-enumDescriptions:
+            - The buyer is a business.
+            - The buyer is a government entity.
+      description: 'Fiscal information of a bill issued with German XRechnung. It depends on the XRechnung integration of the property, so it can become `null` without a change of the bill''s `UpdatedUtc` when the property disables that integration.'
+      x-schema-id: BillGermanXRechnungFiscalInformation
+    BillGermanXRechnungTypeEnum:
+      title: Bill German XRechnung type
+      enum:
+        - B2B
+        - B2G
+      type: string
+      description: "\n\nB2B (The buyer is a business.)\n\nB2G (The buyer is a government entity.)"
+      x-enumNames:
+        - B2B
+        - B2G
+      x-enumDescriptions:
+        - The buyer is a business.
+        - The buyer is a government entity.
     BillOptions:
       title: Bill options
       type: object
@@ -22305,6 +22382,12 @@ components:
         Notes:
           type: string
           description: Additional notes.
+          nullable: true
+        FiscalInformation:
+          title: Bill fiscal information
+          oneOf:
+            - $ref: '#/components/schemas/BillGermanXRechnungFiscalInformation'
+          description: 'Fiscal information of the bill, or `null` if the bill has none.'
           nullable: true
         Options:
           title: Bill options
@@ -40218,14 +40301,14 @@ components:
           title: Payout state
           allOf:
             - $ref: '#/components/schemas/PayoutStateEnum'
-          description: "Current state of the payout.\n\nPending (The payout has been initiated but is not yet confirmed as paid.)\n\nPaid (The payout has been paid out to the destination bank account.)\n\nFailed (The payout failed and the funds were not paid out.)"
+          description: "Current state of the payout.\n\nPending (The payout has been initiated but is not yet confirmed as paid.)\n\nPaid (The payout has been paid out to the destination bank account. It can still change to `Failed` if the bank returns the funds.)\n\nFailed (The payout failed and the funds were not paid out.)"
           x-enumNames:
             - Pending
             - Paid
             - Failed
           x-enumDescriptions:
             - The payout has been initiated but is not yet confirmed as paid.
-            - The payout has been paid out to the destination bank account.
+            - The payout has been paid out to the destination bank account. It can still change to `Failed` if the bank returns the funds.
             - The payout failed and the funds were not paid out.
         Provider:
           title: Payment provider
@@ -40320,6 +40403,13 @@ components:
             $ref: '#/components/schemas/PaymentProviderEnum'
           description: Payment service providers to filter payouts by.
           nullable: true
+        States:
+          minItems: 1
+          type: array
+          items:
+            $ref: '#/components/schemas/PayoutStateEnum'
+          description: Payout states to filter payouts by.
+          nullable: true
       additionalProperties: false
       x-schema-id: PayoutFilterParameters
     PayoutResult:
@@ -40348,14 +40438,14 @@ components:
         - Paid
         - Failed
       type: string
-      description: "State of a payout.\n\nPending (The payout has been initiated but is not yet confirmed as paid.)\n\nPaid (The payout has been paid out to the destination bank account.)\n\nFailed (The payout failed and the funds were not paid out.)"
+      description: "State of a payout.\n\nPending (The payout has been initiated but is not yet confirmed as paid.)\n\nPaid (The payout has been paid out to the destination bank account. It can still change to `Failed` if the bank returns the funds.)\n\nFailed (The payout failed and the funds were not paid out.)"
       x-enumNames:
         - Pending
         - Paid
         - Failed
       x-enumDescriptions:
         - The payout has been initiated but is not yet confirmed as paid.
-        - The payout has been paid out to the destination bank account.
+        - The payout has been paid out to the destination bank account. It can still change to `Failed` if the bank returns the funds.
         - The payout failed and the funds were not paid out.
     PayoutTransaction:
       title: Payout transaction

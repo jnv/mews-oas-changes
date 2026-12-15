@@ -1,3 +1,44 @@
+# 2026-12-15
+
+
+## POST /api/connector/v1/bills/add
+-  added the optional property 'Bills/items/FiscalInformation' to the response with the '200' status
+
+
+## POST /api/connector/v1/bills/close
+-  added the optional property 'Bills/items/FiscalInformation' to the response with the '200' status
+
+
+## POST /api/connector/v1/bills/getAll
+-  added the optional property 'Bills/items/FiscalInformation' to the response with the '200' status
+
+
+## POST /api/connector/v1/bills/reissue
+-  added the optional property 'Bill/allOf[subschema #1: Bill]/FiscalInformation' to the response with the '200' status
+-  added the optional property 'CreditNote/allOf[subschema #1: Bill]/FiscalInformation' to the response with the '200' status
+
+
+## POST /api/connector/v1/bills/update
+-  added the optional property 'Bills/items/FiscalInformation' to the response with the '200' status
+
+
+## POST /api/connector/v1/commands/getAllActive
+-  added the optional property 'Commands/items/Data/oneOf[subschema #4: Fiscal machine command data]/Bill/allOf[subschema #1: Bill]/FiscalInformation' to the response with the '200' status
+
+
+## POST /api/connector/v1/commands/getAllByIds
+-  added the optional property 'Commands/items/Data/oneOf[subschema #4: Fiscal machine command data]/Bill/allOf[subschema #1: Bill]/FiscalInformation' to the response with the '200' status
+
+
+## POST /api/connector/v1/fiscalMachineCommands/getAll
+-  added the optional property 'Commands/items/Bill/allOf[subschema #1: Bill (ver 2025-06-23)]/FiscalInformation' to the response with the '200' status
+
+
+## POST /api/connector/v1/payouts/getAll
+-  added the new optional request property 'States'
+
+
+
 # 2026-12-11
 
 
