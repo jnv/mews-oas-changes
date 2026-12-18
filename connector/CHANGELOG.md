@@ -1,3 +1,14 @@
+# 2026-12-18
+
+
+## POST /api/connector/v1/proformas/getAll
+-  added the optional property 'Proformas/items/DueUtc' to the response with the '200' status
+-  added the optional property 'Proformas/items/PurchaseOrderNumber' to the response with the '200' status
+-  added the optional property 'Proformas/items/VariableSymbol' to the response with the '200' status
+-  added the required property 'Proformas/items/IsSent' to the response with the '200' status
+
+
+
 # 2026-12-17
 
 

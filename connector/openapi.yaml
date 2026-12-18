@@ -11158,7 +11158,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProformaResult'
-              example: {"Proformas":[{"Id":"5b0a7f3e-2c4d-4e1a-9f6b-3d8c1a2e7b90","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","BillId":"ea087d64-3901-4eee-b0b7-9fce4c58a005","AccountId":"fadd5bb6-b428-45d5-94f8-fd0d89fece6d","Number":"42","Amount":{"Currency":"EUR","Value":250.00},"CreatedUtc":"2026-11-02T10:15:00Z"}],"Cursor":"5b0a7f3e-2c4d-4e1a-9f6b-3d8c1a2e7b90"}
+              example: {"Proformas":[{"Id":"5b0a7f3e-2c4d-4e1a-9f6b-3d8c1a2e7b90","EnterpriseId":"3fa85f64-5717-4562-b3fc-2c963f66afa6","BillId":"ea087d64-3901-4eee-b0b7-9fce4c58a005","AccountId":"fadd5bb6-b428-45d5-94f8-fd0d89fece6d","Number":"42","Amount":{"Currency":"EUR","Value":250.00},"CreatedUtc":"2026-11-02T10:15:00Z","IsSent":true,"DueUtc":"2026-11-16T23:00:00Z","VariableSymbol":"2026110042","PurchaseOrderNumber":"PO-7781"}],"Cursor":"5b0a7f3e-2c4d-4e1a-9f6b-3d8c1a2e7b90"}
         '400':
           description: 'Error caused by the client app, e.g. in case of malformed request or invalid identifier of a resource. In most cases, such an error signifies a bug in the client app (consumer of the API).'
           content:
@@ -41787,6 +41787,7 @@ components:
         - CreatedUtc
         - EnterpriseId
         - Id
+        - IsSent
         - Number
       type: object
       properties:
@@ -41820,6 +41821,22 @@ components:
           type: string
           description: Date and time of the proforma creation in UTC timezone in ISO 8601 format.
           format: date-time
+        IsSent:
+          type: boolean
+          description: Whether the proforma has been sent by email from Mews. Proformas printed or downloaded are not marked as sent.
+        DueUtc:
+          type: string
+          description: Due date and time of the proforma in UTC timezone in ISO 8601 format.
+          format: date-time
+          nullable: true
+        VariableSymbol:
+          type: string
+          description: Variable symbol of the proforma.
+          nullable: true
+        PurchaseOrderNumber:
+          type: string
+          description: Number of the purchase order from the buyer.
+          nullable: true
       additionalProperties: false
       x-schema-id: Proforma
     ProformaFilterParameters:
